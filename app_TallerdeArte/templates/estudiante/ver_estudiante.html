@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Lista de Estudiantes</h2>
+<a href="{% url 'agregar_estudiante' %}" class="btn btn-success mb-3">Agregar Estudiante</a>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>ID</th><th>Nombre</th><th>Apellido</th><th>Fecha Nacimiento</th><th>Email</th><th>Teléfono</th><th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for e in estudiantes %}
+    <tr>
+      <td>{{ e.estudiante_id }}</td>
+      <td>{{ e.nombre }}</td>
+      <td>{{ e.apellido }}</td>
+      <td>{{ e.fecha_nacimiento }}</td>
+      <td>{{ e.email }}</td>
+      <td>{{ e.telefono }}</td>
+      <td>
+        <a href="{% url 'actualizar_estudiante' e.estudiante_id %}" class="btn btn-warning btn-sm">Editar</a>
+        <a href="{% url 'borrar_estudiante' e.estudiante_id %}" class="btn btn-danger btn-sm">Borrar</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

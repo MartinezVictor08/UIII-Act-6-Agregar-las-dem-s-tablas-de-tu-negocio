@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Actualizar Inscripción</h2>
+
+<form method="POST" action="{% url 'realizar_actualizacion_inscripcion' inscripcion.inscripcion_id %}">
+  {% csrf_token %}
+
+  <label for="estudiante">Estudiante:</label>
+  <select name="estudiante" class="form-select mb-2">
+    {% for e in estudiantes %}
+      <option value="{{ e.estudiante_id }}" {% if inscripcion.estudiante.estudiante_id == e.estudiante_id %}selected{% endif %}>
+        {{ e.nombre }} {{ e.apellido }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <label for="curso">Curso:</label>
+  <select name="curso" class="form-select mb-2">
+    {% for c in cursos %}
+      <option value="{{ c.curso_id }}" {% if inscripcion.curso.curso_id == c.curso_id %}selected{% endif %}>
+        {{ c.nombre_curso }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <input type="date" name="fecha_inscripcion" value="{{ inscripcion.fecha_inscripcion|date:'Y-m-d' }}" class="form-control mb-2">
+
+  <label for="monto_pagado">Monto Pagado:</label>
+  <input type="number" name="monto_pagado" value="{{ inscripcion.monto_pagado }}" class="form-control mb-2">
+
+  <label for="estado_pago">Estado del Pago:</label>
+  <input type="text" name="estado_pago" value="{{ inscripcion.estado_pago }}" class="form-control mb-2">
+
+  <button type="submit" class="btn btn-primary">Actualizar</button>
+</form>
+{% endblock %}

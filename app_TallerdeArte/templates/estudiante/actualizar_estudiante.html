@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Actualizar Estudiante</h2>
+<form method="POST" action="{% url 'realizar_actualizacion_estudiante' estudiante.estudiante_id %}">
+  {% csrf_token %}
+  <input type="text" name="nombre" value="{{ estudiante.nombre }}" class="form-control mb-2">
+  <input type="text" name="apellido" value="{{ estudiante.apellido }}" class="form-control mb-2">
+  <input type="date" name="fecha_nacimiento" value="{{ estudiante.fecha_nacimiento|date:'Y-m-d' }}" class="form-control mb-2">
+  <input type="email" name="email" value="{{ estudiante.email }}" class="form-control mb-2">
+  <input type="number" name="telefono" value="{{ estudiante.telefono }}" class="form-control mb-2">
+  <button type="submit" class="btn btn-primary">Actualizar</button>
+</form>
+{% endblock %}

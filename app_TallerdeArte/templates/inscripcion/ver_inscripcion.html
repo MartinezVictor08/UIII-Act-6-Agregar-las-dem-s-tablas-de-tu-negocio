@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Lista de Inscripciones</h2>
+<a href="{% url 'agregar_inscripcion' %}" class="btn btn-success mb-3">Agregar Inscripción</a>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>ID</th><th>Estudiante</th><th>Curso</th><th>Fecha</th><th>Monto Pagado</th><th>Estado Pago</th><th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for i in inscripciones %}
+    <tr>
+      <td>{{ i.inscripcion_id }}</td>
+      <td>{{ i.estudiante.nombre }} {{ i.estudiante.apellido }}</td>
+      <td>{{ i.curso.nombre_curso }}</td>
+      <td>{{ i.fecha_inscripcion }}</td>
+      <td>{{ i.monto_pagado }}</td>
+      <td>{{ i.estado_pago }}</td>
+      <td>
+        <a href="{% url 'actualizar_inscripcion' i.inscripcion_id %}" class="btn btn-warning btn-sm">Editar</a>
+        <a href="{% url 'borrar_inscripcion' i.inscripcion_id %}" class="btn btn-danger btn-sm">Borrar</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

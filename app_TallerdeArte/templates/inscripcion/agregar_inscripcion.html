@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Agregar Inscripción</h2>
+<form method="POST">
+  {% csrf_token %}
+  <label>Estudiante:</label>
+  <select name="estudiante" class="form-select mb-2">
+        <option value="" disabled selected>-- Seleccione un Estudiante --</option>
+    {% for e in estudiantes %}
+      <option value="{{ e.estudiante_id }}">{{ e.nombre }} {{ e.apellido }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Curso:</label>
+  <select name="curso" class="form-select mb-2">
+    <option value="" disabled selected>-- Seleccione un Curso --</option>
+    {% for c in cursos %}
+      <option value="{{ c.curso_id }}">{{ c.nombre_curso }}</option>
+    {% endfor %}
+  </select>
+
+  <input type="date" name="fecha_inscripcion" class="form-control mb-2">
+  <input type="number" name="monto_pagado" placeholder="Monto pagado" class="form-control mb-2">
+  <input type="text" name="estado_pago" placeholder="Estado del pago" class="form-control mb-2">
+  <button type="submit" class="btn btn-success">Guardar</button>
+</form>
+{% endblock %}
